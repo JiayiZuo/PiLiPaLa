@@ -1,0 +1,64 @@
+<view class="screen">
+  <view class="top">
+    <view>
+      <view class="title">PiLiPaLa</view>
+      <view class="subtitle">电蚊拍战绩榜</view>
+    </view>
+    <button class="refresh" bindtap="loadLeaderboard" loading="{{loading}}">刷新</button>
+  </view>
+
+  <view class="panel">
+    <view wx:if="{{!user.id}}" class="join">
+      <input class="nickname" placeholder="输入昵称" maxlength="24" value="{{nickname}}" bindinput="onNicknameInput" />
+      <button class="primary" bindtap="createUser" loading="{{creating}}">加入排行榜</button>
+    </view>
+
+    <view wx:else class="profile">
+      <view>
+        <view class="label">当前用户</view>
+        <view class="name">{{user.nickname}}</view>
+      </view>
+      <view class="device">设备 {{deviceId}}</view>
+    </view>
+  </view>
+
+  <view class="zap-area">
+    <button class="zap" disabled="{{!user.id || zapping}}" bindtap="zap">
+      <view class="zap-count">+{{nextCount}}</view>
+      <view class="zap-text">模拟拍击</view>
+    </button>
+    <button class="secondary" disabled="{{!user.id || zapping}}" bindtap="simulateBurst" loading="{{zapping}}">随机连击</button>
+  </view>
+
+  <view class="stats">
+    <view class="stat">
+      <view class="stat-value">{{myTotal}}</view>
+      <view class="stat-label">我的击杀</view>
+    </view>
+    <view class="stat">
+      <view class="stat-value">{{leaderboard.length}}</view>
+      <view class="stat-label">上榜人数</view>
+    </view>
+  </view>
+
+  <view class="board">
+    <view class="board-head">
+      <text>排行榜</text>
+      <text class="hint">实时模拟数据</text>
+    </view>
+
+    <view wx:if="{{leaderboard.length === 0}}" class="empty">还没有战绩，先来一拍。</view>
+
+    <block wx:for="{{leaderboard}}" wx:key="userId">
+      <view class="row {{item.userId === user.id ? 'me' : ''}}">
+        <view class="rank">{{item.rank}}</view>
+        <view class="person">
+          <view class="person-name">{{item.nickname}}</view>
+          <view class="person-meta">{{item.lastSeenText}}</view>
+        </view>
+        <view class="kills">{{item.totalKills}}</view>
+      </view>
+    </block>
+  </view>
+</view>
+
